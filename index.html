@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LangChain Chat</title>
+</head>
+<body>
+  <h2>Ask a question:</h2>
+  <input type="text" id="question" />
+  <button onclick="ask()">Send</button>
+  <p id="response"></p>
+
+  <script>
+    async function ask() {
+      const question = document.getElementById("question").value;
+      const res = await fetch("http://localhost:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question })
+      });
+      const data = await res.json();
+      document.getElementById("response").innerText = "Bot: " + data.answer;
+    }
+  </script>
+</body>
+</html>
